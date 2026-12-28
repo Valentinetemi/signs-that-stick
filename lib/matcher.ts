@@ -1,4 +1,6 @@
-import type { StarterSign } from "./signs";
+import type { PracticeSign } from "./signs";
+
+export type GradeTarget = Pick<PracticeSign, "english" | "synonyms">;
 
 export function normalizeAnswer(value: string): string {
   return value
@@ -10,7 +12,7 @@ export function normalizeAnswer(value: string): string {
     .trim();
 }
 
-function acceptedPhrases(sign: StarterSign): string[] {
+function acceptedPhrases(sign: GradeTarget): string[] {
   return [sign.english, ...sign.synonyms].map(normalizeAnswer).filter(Boolean);
 }
 
@@ -22,7 +24,7 @@ function containsPhrase(haystack: string, needle: string): boolean {
   return paddedHaystack.includes(paddedNeedle);
 }
 
-export function answersMatch(recognized: string, sign: StarterSign): boolean {
+export function answersMatch(recognized: string, sign: GradeTarget): boolean {
   const normalized = normalizeAnswer(recognized);
   if (!normalized) return false;
 
@@ -37,7 +39,7 @@ export type GradeResult = {
 
 export function gradeRecognizedText(
   recognized: string,
-  sign: StarterSign,
+  sign: GradeTarget,
 ): GradeResult {
   const rawEnglish = recognized ?? "";
   return {
