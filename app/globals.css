@@ -1,10 +1,15 @@
 :root {
   color-scheme: light;
   --ink: #1c1915;
-  --paper: #f6f1e8;
+  --paper: #f4efe6;
   --card: #fffdf8;
   --accent: #0f6e6b;
+  --accent-dark: #0b5552;
   --muted: #5c564c;
+  --line: #e4d9c8;
+  --good: #1f7a4d;
+  --bad: #9b3a2f;
+  --warn: #8a5a12;
 }
 
 * {
@@ -15,13 +20,227 @@ html,
 body {
   margin: 0;
   min-height: 100%;
-  background: var(--paper);
+  background:
+    radial-gradient(circle at top left, #fff8ec 0, transparent 32%),
+    var(--paper);
   color: var(--ink);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
 }
 
+button,
+input {
+  font: inherit;
+}
+
+main.app-shell,
 main {
-  max-width: 720px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 2rem 1.25rem 4rem;
+  padding: 1.5rem 1.1rem 3.5rem;
+}
+
+.hero h1 {
+  margin: 0.2rem 0 0.6rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+}
+
+.eyebrow {
+  margin: 0;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.lede,
+.muted,
+.note {
+  color: var(--muted);
+}
+
+.stats,
+.actions,
+.moment-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.stats span,
+.tab,
+button,
+.file-button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.55rem 0.95rem;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+}
+
+.stats span {
+  background: #efe6d6;
+  color: var(--ink);
+}
+
+.ghost,
+.tab {
+  background: #efe6d6;
+  color: var(--ink);
+}
+
+.tab.active,
+.sign-row.active {
+  background: var(--accent);
+  color: white;
+}
+
+.banner {
+  background: #fff4d8;
+  color: var(--warn);
+  padding: 0.75rem 0.9rem;
+  border-radius: 14px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 1rem;
+  box-shadow: 0 10px 30px rgba(70, 52, 24, 0.06);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 320px) 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.sign-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.8rem 0 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.sign-row {
+  width: 100%;
+  border-radius: 16px;
+  text-align: left;
+  background: #f7f1e6;
+  color: var(--ink);
+  display: grid;
+  gap: 0.35rem;
+}
+
+.memory-meter {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.memory-meter p {
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+.memory-curve {
+  fill: none;
+  stroke: #0f6e6b;
+  stroke-width: 2;
+}
+
+.memory-threshold {
+  stroke: #c9b79a;
+  stroke-dasharray: 3 3;
+}
+
+.memory-now {
+  fill: #c45c26;
+}
+
+.practice h2 {
+  margin: 0.2rem 0 0.6rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+}
+
+.demo-video,
+.live-video,
+.clip-video {
+  width: 100%;
+  max-height: 320px;
+  background: #1c1915;
+  border-radius: 16px;
+}
+
+.fallback,
+.hidden-demo,
+.result {
+  padding: 0.9rem;
+  border-radius: 16px;
+  background: #f7f1e6;
+}
+
+.result.good {
+  background: #e5f6ec;
+  color: var(--good);
+}
+
+.result.bad {
+  background: #fbe8e5;
+  color: var(--bad);
+}
+
+.file-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.file-button input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.family-form form,
+.family-form label {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.family-form {
+  margin-top: 1rem;
+}
+
+.family-form input {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.65rem 0.75rem;
+}
+
+.error {
+  color: var(--bad);
+}
+
+.tiny {
+  margin-top: 0.3rem;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.8rem;
+}
+
+.demo {
+  background: #c45c26;
+}
+
+@media (max-width: 840px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
 }
