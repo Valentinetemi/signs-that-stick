@@ -1,6 +1,6 @@
 import { DAY_MS, MINUTE_MS } from "./time";
 
-// Retention follows R(t) = exp(-t / S). S is memory stability in milliseconds.
+// Retention follows an exponential curve of elapsed time over stability S.
 // A correct recall grows S so the curve falls more slowly. A miss shrinks S
 // and brings the sign back soon. Review when predicted retention drops to 90 percent.
 
