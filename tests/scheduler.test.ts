@@ -23,6 +23,7 @@ describe("spaced repetition and forgetting model", () => {
     const now = 1_700_000_000_000;
     const state = createInitialProgress(now);
     assert.ok(dueCount(state, now) >= 10);
+    assert.ok(dueCount(state, now - 5_000) >= 10);
   });
 
   it("uses R(t) = exp(-t / S) for predicted retention", () => {

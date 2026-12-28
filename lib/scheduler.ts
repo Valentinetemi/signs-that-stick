@@ -152,6 +152,7 @@ export function markNeedsReview(
 }
 
 export function isDue(card: CardProgress, now: number = Date.now()): boolean {
+  if (!card.lastReviewedAt) return true;
   return card.dueAt <= now;
 }
 

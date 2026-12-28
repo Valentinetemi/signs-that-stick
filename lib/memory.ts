@@ -4,7 +4,7 @@ import { DAY_MS, MINUTE_MS } from "./time";
 // A correct recall grows S so the curve falls more slowly. A miss shrinks S
 // and brings the sign back soon. Review when predicted retention drops to 90 percent.
 
-export const INITIAL_STABILITY_MS = 10 * MINUTE_MS;
+export const INITIAL_STABILITY_MS = 2 * 60 * MINUTE_MS;
 export const MIN_STABILITY_MS = MINUTE_MS;
 export const MAX_STABILITY_MS = 60 * DAY_MS;
 export const REVIEW_RETENTION = 0.9;

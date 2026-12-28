@@ -71,6 +71,8 @@ export function PracticeApp() {
   const [family, setFamily] = useState<FamilyState>({ signs: [] });
   const [activeId, setActiveId] = useState<string | null>(null);
   const [hintVisible, setHintVisible] = useState(false);
+  const [visitMode, setVisitMode] = useState<"learn" | "test">("learn");
+  const [visitNonce, setVisitNonce] = useState(0);
   const [configured, setConfigured] = useState(false);
   const [demoUrl, setDemoUrl] = useState<string | null>(null);
   const [demoFallback, setDemoFallback] = useState<string | null>(null);
@@ -102,7 +104,7 @@ export function PracticeApp() {
   const activeSign =
     momentSigns.find((sign) => sign.id === activeId) ?? momentSigns[0] ?? null;
   const activeCard = activeSign ? progress.cards[activeSign.id] : undefined;
-  const mode = practiceMode(activeCard);
+  const mode = visitMode;
   const showDemo = shouldShowDemoVideo(mode, hintVisible);
 
   useEffect(() => {
@@ -115,11 +117,13 @@ export function PracticeApp() {
         (sign) => sign.id,
       ),
     ];
-    const nextProgress = ensureProgress(storedProgress, Date.now(), ids);
+    const loadedAt = Date.now();
+    const nextProgress = ensureProgress(storedProgress, loadedAt, ids);
+    setNow(loadedAt);
     setFamily(storedFamily);
     setProgress(nextProgress);
     const breakfastIds = signsForMoment("breakfast").map((sign) => sign.id);
-    setActiveId(pickNextSignId(nextProgress, Date.now(), undefined, breakfastIds));
+    setActiveId(pickNextSignId(nextProgress, loadedAt, undefined, breakfastIds));
     setReady(true);
 
     void fetch("/api/status")
@@ -143,7 +147,7 @@ export function PracticeApp() {
     return () => window.clearInterval(timer);
   }, []);
 
-  useEffect(() => {
+  function clearAttempt() {
     setHintVisible(false);
     setResult(null);
     setClipBlob(null);
@@ -152,7 +156,13 @@ export function PracticeApp() {
       if (current) URL.revokeObjectURL(current);
       return null;
     });
-  }, [activeSign?.id]);
+  }
+
+  useEffect(() => {
+    clearAttempt();
+    const card = activeSign ? progress.cards[activeSign.id] : undefined;
+    setVisitMode(practiceMode(card));
+  }, [activeSign?.id, visitNonce]);
 
   useEffect(() => {
     if (!activeSign || !showDemo) {
@@ -208,10 +218,12 @@ export function PracticeApp() {
     const ensured = ensureProgress(progress, Date.now(), ids);
     persistProgress(ensured);
     setActiveId(pickNextSignId(ensured, Date.now(), undefined, ids) ?? ids[0] ?? null);
+    setVisitNonce((value) => value + 1);
   }
 
   function selectSign(sign: PracticeSign) {
     setActiveId(sign.id);
+    setVisitNonce((value) => value + 1);
   }
 
   async function startCamera() {
@@ -328,6 +340,7 @@ export function PracticeApp() {
       momentIds.find((id) => id !== activeSign.id) ??
       activeSign.id;
     setActiveId(nextId);
+    setVisitNonce((value) => value + 1);
   }
 
   function revealHint() {
@@ -339,10 +352,13 @@ export function PracticeApp() {
   }
 
   function resetProgress() {
+    const resetAt = Date.now();
     const ids = signsForMoment("all", familyPractice).map((sign) => sign.id);
-    persistProgress(ensureProgress(null, Date.now(), ids));
-    setResult(null);
-    setHintVisible(false);
+    setNow(resetAt);
+    persistProgress(ensureProgress(null, resetAt, ids));
+    setVisitMode("learn");
+    setVisitNonce((value) => value + 1);
+    clearAttempt();
   }
 
   function submitFamilySign(event: React.FormEvent) {
@@ -375,7 +391,7 @@ export function PracticeApp() {
     );
   }
 
-  const due = dueCount(progress, now, momentIds);
+  const due = dueCount(progress, Date.now(), momentIds);
   const mastered = masteredCount(progress, momentIds);
 
   return (
